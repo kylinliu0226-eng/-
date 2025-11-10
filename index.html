@@ -1,0 +1,1657 @@
+<html lang='zh-CN'>
+        <head >
+        <meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+<title >干线-智能匹配</title>
+<script src='https://res.gemcoder.com/js/reload.js'></script>
+<script src='https://cdn.tailwindcss.com'></script>
+<link href='https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+<script src='https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js'></script>
+<script >tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#165DFF',
+        secondary: '#6B7280',
+        danger: '#FF4D4F',
+        success: '#52C41A',
+        warning: '#FAAD14',
+        info: '#1890FF',
+        light: '#F5F7FA',
+        dark: '#1D2129'
+      },
+      fontFamily: {
+        inter: ['Inter', 'system-ui', 'sans-serif']
+      },
+      spacing: {
+        '128': '32rem'
+      }
+    }
+  }
+};</script>
+<style type='text/tailwindcss'>
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-bg {
+                transition: background-color 0.3s ease;
+            }
+            .transition-transform {
+                transition: transform 0.3s ease;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .input-focus {
+                @apply focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200;
+            }
+            .btn-hover {
+                @apply hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5;
+            }
+        }
+    </style>
+    </head>
+<body class='bg-gray-50 font-inter text-dark min-h-screen'>
+        <!-- [MODULE] abc_主内容区域 -->
+<main class='container mx-auto px-4 py-8 max-w-7xl' style='width:;height:'>
+        <!-- [MODULE] d23_干线智能匹配页面 -->
+<div class='bg-white rounded-xl p-8 card-shadow' data-ytextravalue='extra-4gs99buf2' id='trunk-match-page' style='width:;height:'>
+        <!-- [MODULE] 33f_页面标题 -->
+<div class='flex justify-between items-center mb-12' data-ytindex='0' data-ytoriginindex='0'>
+        <h1 class='text-[clamp(1.5rem,3vw,2rem)] font-bold text-dark flex items-center yt-editor' style='outline: currentcolor;' contenteditable='false'>
+        <i class='fas fa-route text-primary mr-3'>
+        </i>
+干线运输
+智能匹配
+    </h1>
+<div class='flex items-center space-x-4'>
+        <button class='flex items-center text-secondary hover:text-primary transition-colors' title='返回首页'>
+        <i class='fas fa-home mr-1'>
+        </i>
+<span >
+        首页
+    </span>
+    </button>
+<button class='flex items-center text-secondary hover:text-primary transition-colors' title='客服'>
+        <i class='fas fa-headset mr-1'>
+        </i>
+<span >
+        客服
+    </span>
+    </button>
+<button class='flex items-center text-secondary hover:text-primary transition-colors' title='个人中心'>
+        <i class='fas fa-user-circle mr-1'>
+        </i>
+<span >
+        个人中心
+    </span>
+    </button>
+    </div>
+    </div>
+<!-- [/MODULE] 33f_页面标题 -- 包含页面标题、帮助按钮和历史记录按钮 -->
+<!-- [MODULE] 7a2_客户层级信息 -->
+<div class='mb-8' data-ytindex='1' data-ytoriginindex='1'>
+        <div class='flex items-center text-sm font-bold' data-ytextravalue='extra-11d7fxh7q'>
+        <span class='text-secondary mr-2' data-ytindex='0' data-ytoriginindex='0'>
+        客户层级：
+    </span>
+<select class='bg-light border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none input-focus' data-ytindex='1' data-ytoriginindex='1' data-ytparentvalue='extra-11d7fxh7q' id='customer-level'>
+        <option value='micro'>
+        微型客户
+    </option>
+<option value='medium'>
+        中型客户
+    </option>
+<option value='large'>
+        大型客户
+    </option>
+    </select>
+    </div>
+    </div>
+<!-- [/MODULE] 7a2_客户层级信息 -- 显示并可切换客户层级 -->
+<!-- [MODULE] 9d1_匹配表单区域 -->
+<div class='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12' data-ytindex='2' data-ytoriginindex='2'>
+        <!-- [MODULE] 2b5_基础信息表单 -->
+<div class='space-y-6'>
+        <!-- 品名输入 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='name'>
+        品名
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-box text-gray-400'>
+        </i>
+    </div>
+<input class='pl-10 pr-4 py-2.5 w-full bg-light border border-gray-200 rounded-lg input-focus' id='name' name='name' placeholder='输入品名' type='text'/>
+    </div>
+    </div>
+<!-- 重量输入 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='weight'>
+        重量(吨)
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-weight-hanging text-gray-400'>
+        </i>
+    </div>
+<input class='pl-10 pr-4 py-2.5 w-full bg-light border border-gray-200 rounded-lg input-focus' id='weight' min='0.1' name='weight' placeholder='输入重量' step='0.1' type='number'/>
+    </div>
+    </div>
+<!-- 起运地选择 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='from'>
+        起运地
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-map-marker-alt text-gray-400'>
+        </i>
+    </div>
+<select class='pl-10 pr-10 py-2.5 w-full bg-light border border-gray-200 rounded-lg appearance-none input-focus' id='from' name='from'>
+        <option value>
+        选择起运地
+    </option>
+<option value='上海'>
+        上海
+    </option>
+<option value='广州'>
+        广州
+    </option>
+<option value='深圳'>
+        深圳
+    </option>
+    </select>
+<div class='absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none'>
+        <i class='fas fa-chevron-down text-gray-400 text-xs'>
+        </i>
+    </div>
+    </div>
+    </div>
+<!-- 目的地选择 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='to'>
+        目的地
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-flag text-gray-400'>
+        </i>
+    </div>
+<select class='pl-10 pr-10 py-2.5 w-full bg-light border border-gray-200 rounded-lg appearance-none input-focus' id='to' name='to'>
+        <option value>
+        选择目的地
+    </option>
+<option value='汉堡'>
+        汉堡
+    </option>
+<option value='洛杉矶'>
+        洛杉矶
+    </option>
+<option value='鹿特丹'>
+        鹿特丹
+    </option>
+    </select>
+<div class='absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none'>
+        <i class='fas fa-chevron-down text-gray-400 text-xs'>
+        </i>
+    </div>
+    </div>
+    </div>
+<!-- 数量输入 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='quantity'>
+        数量
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-cubes text-gray-400'>
+        </i>
+    </div>
+<input class='pl-10 pr-4 py-2.5 w-full bg-light border border-gray-200 rounded-lg input-focus' id='quantity' min='1' name='quantity' placeholder='输入数量' type='number'/>
+    </div>
+    </div>
+<!-- 预计发货时间 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='ship-date'>
+        预计发货时间
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-calendar-alt text-gray-400'>
+        </i>
+    </div>
+<input class='pl-10 pr-4 py-2.5 w-full bg-light border border-gray-200 rounded-lg input-focus' id='ship-date' name='ship-date' placeholder='选择发货时间' type='date'/>
+    </div>
+    </div>
+<!-- 期望送达时间 -->
+<div class='space-y-2'>
+        <label class='block text-sm font-medium text-secondary' for='arrive-date'>
+        期望送达时间
+<span class='text-danger'>
+        *
+    </span>
+    </label>
+<div class='relative'>
+        <div class='absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none'>
+        <i class='fas fa-clock text-gray-400'>
+        </i>
+    </div>
+<input class='pl-10 pr-4 py-2.5 w-full bg-light border border-gray-200 rounded-lg input-focus' id='arrive-date' name='arrive-date' placeholder='选择送达时间' type='date'/>
+    </div>
+    </div>
+    </div>
+<!-- [/MODULE] 2b5_基础信息表单 -- 包含品名、重量、起运地和目的地输入项 -->
+<!-- [MODULE] 5c7_权重配置区域 -->
+<div class='space-y-6'>
+        <div class='text-sm font-medium text-secondary mb-4'>
+        匹配规则配置
+    </div>
+<!-- 微型客户规则 -->
+<div class='space-y-4' id='rule-micro'>
+        <div class='bg-blue-50 border border-blue-100 rounded-lg p-4 flex items-center'>
+        <i class='fas fa-info-circle text-primary mr-3 text-lg'>
+        </i>
+<div >
+        <div class='font-medium text-primary'>
+        拼车优先(70%+30%)
+    </div>
+<div class='text-xs text-blue-600 mt-1'>
+        系统默认配置，拼车成本权重70%，时效权重30%
+    </div>
+    </div>
+    </div>
+    </div>
+<!-- 中型客户规则 -->
+<div class='hidden space-y-4' id='rule-medium'>
+        <div class='bg-light border border-gray-200 rounded-lg p-4'>
+        <div class='mb-2 text-sm font-medium text-secondary'>
+        匹配规则
+    </div>
+<div class='flex space-x-6'>
+        <label class='flex items-center cursor-pointer'>
+        <input checked class='hidden peer' name='rule-medium' type='radio' value='t'/>
+<div class='w-4 h-4 border-2 border-gray-300 rounded-full mr-2 flex items-center justify-center peer-checked:border-primary'>
+        <div class='w-2 h-2 bg-primary rounded-full scale-0 peer-checked:scale-100 transition-transform'>
+        </div>
+    </div>
+<span >
+        时效优先
+    </span>
+    </label>
+<label class='flex items-center cursor-pointer'>
+        <input class='hidden peer' name='rule-medium' type='radio' value='c'/>
+<div class='w-4 h-4 border-2 border-gray-300 rounded-full mr-2 flex items-center justify-center peer-checked:border-primary'>
+        <div class='w-2 h-2 bg-primary rounded-full scale-0 peer-checked:scale-100 transition-transform'>
+        </div>
+    </div>
+<span >
+        成本优先
+    </span>
+    </label>
+    </div>
+    </div>
+    </div>
+<!-- 大型客户规则 -->
+<div class='hidden space-y-6' id='rule-large'>
+        <div class='space-y-4'>
+        <div >
+        <div class='flex justify-between mb-1'>
+        <label class='text-sm font-medium text-secondary'>
+        成本(%)
+    </label>
+<span class='text-sm font-medium text-primary' id='wCL-value'>
+        30%
+    </span>
+    </div>
+<input class='w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary' id='wCL' max='100' min='0' type='range' value='30'/>
+    </div>
+<div >
+        <div class='flex justify-between mb-1'>
+        <label class='text-sm font-medium text-secondary'>
+        时效(%)
+    </label>
+<span class='text-sm font-medium text-primary' id='wTL-value'>
+        40%
+    </span>
+    </div>
+<input class='w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary' id='wTL' max='100' min='0' type='range' value='40'/>
+    </div>
+<div >
+        <div class='flex justify-between mb-1'>
+        <label class='text-sm font-medium text-secondary'>
+        碳排放(%)
+    </label>
+<span class='text-sm font-medium text-primary' id='wCaL-value'>
+        30%
+    </span>
+    </div>
+<input class='w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary' id='wCaL' max='100' min='0' type='range' value='30'/>
+    </div>
+<div class='flex items-center justify-between'>
+        <div class='text-xs text-danger flex items-center'>
+        <i class='fas fa-exclamation-circle mr-1'>
+        </i>
+<span >
+        总和需100%
+    </span>
+    </div>
+<button class='bg-primary text-white px-4 py-1.5 rounded-lg text-sm btn-hover' id='save-rule'>
+        <i class='fas fa-save mr-1'>
+        </i>
+存规则
+    </button>
+    </div>
+    </div>
+    </div>
+    </div>
+<!-- [/MODULE] 5c7_权重配置区域 -->
+    </div>
+<!-- [/MODULE] 9d1_匹配表单区域 -- 包含基础信息表单和权重配置区域 -->
+<!-- [MODULE] 8e3_提交按钮 -->
+<div class='mb-12' data-ytindex='4' data-ytoriginindex='3'>
+        <button class='bg-primary text-white px-6 py-2.5 rounded-lg font-medium btn-hover flex items-center' id='submit-match'>
+        <i class='fas fa-magic mr-2'>
+        </i>
+<span >
+        提交匹配
+    </span>
+    </button>
+    </div>
+<!-- [/MODULE] 8e3_提交按钮 -- 提交匹配请求的主要按钮 -->
+<h1 class='text-2xl font-bold mb-6 yt-editor' data-ytindex='0' data-ytoriginindex='0' data-ytparentvalue='extra-foa6a8z0z' style='opacity: 1; color: rgb(29, 33, 41); font-family: Inter, system-ui, sans-serif; font-size: 24px; font-weight: 700; font-style: normal; line-height: 32px; text-align: start; text-indent: 0px;'>
+        运力匹配结果
+    </h1>
+<!-- [MODULE] 2f9_匹配结果表格 -->
+<div class='mb-12' data-ytextravalue='extra-foa6a8z0z' data-ytindex='5' data-ytoriginindex='4'>
+        <div class='flex justify-between items-center mb-4' data-ytindex='0' data-ytoriginindex='0'>
+        <h2 class='text-lg font-bold' id='table-title'>
+        拼车推荐
+    </h2>
+<div class='relative flex items-center space-x-4' data-ytextravalue='extra-743mg5i51'>
+        <button class='text-secondary hover:text-primary transition-colors text-sm flex items-center yt-editor' data-table='main' data-ytindex='0' data-ytoriginindex='0' data-ytparentvalue='extra-743mg5i51' id='sort-btn' style='opacity: 1; color: rgb(107, 114, 128); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 20px; text-align: center; text-indent: 0px;'>
+        <i class='fas fa-sort mr-1'>
+        </i>
+排序
+    </button>
+<div class='absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-10' data-ytindex='1' data-ytoriginindex='1' id='sort-dropdown'>
+        <div class='py-1'>
+        <a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='comprehensive' href='javascript:void(0);'>
+        综合排序
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='time' href='javascript:void(0);'>
+        时效优先
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='load' href='javascript:void(0);'>
+        载重优先
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='departure' href='javascript:void(0);'>
+        出发时间
+    </a>
+    </div>
+    </div>
+    </div>
+    </div>
+<div class='overflow-x-auto' data-ytextravalue='extra-th54op8lt' data-ytindex='1' data-ytoriginindex='1' data-ytparentvalue='extra-foa6a8z0z'>
+        <table class='min-w-full bg-white border border-gray-200 rounded-lg' data-ytindex='1' data-ytoriginindex='1'>
+        <thead id='result-thead运力'>
+        <tr class='bg-light text-left text-xs font-medium text-secondary uppercase tracking-wider'>
+        <th class='px-6 py-3 rounded-l-lg'>
+        运力ID
+    </th>
+<th class='px-6 py-3'>
+        车型
+    </th>
+<th class='px-6 py-3'>
+        载重(吨)
+    </th>
+<th class='px-6 py-3'>
+        运费(元)
+    </th>
+<th class='px-6 py-3'>
+        时效(天)
+    </th>
+<th class='px-6 py-3'>
+        匹配度
+    </th>
+<th class='px-6 py-3 rounded-r-lg'>
+        操作
+    </th>
+    </tr>
+    </thead>
+<thead class='hidden' id='result-thead拼车'>
+        <tr class='bg-light text-left text-xs font-medium text-secondary uppercase tracking-wider'>
+        <th class='px-6 py-3 rounded-l-lg'>
+        拼车编号
+    </th>
+<th class='px-6 py-3'>
+        出发地
+    </th>
+<th class='px-6 py-3'>
+        目的地
+    </th>
+<th class='px-6 py-3'>
+        预计出发时间
+    </th>
+<th class='px-6 py-3'>
+        车型
+    </th>
+<th class='px-6 py-3'>
+        载重(吨)
+    </th>
+<th class='px-6 py-3'>
+        时效(天)
+    </th>
+<th class='px-6 py-3'>
+        匹配度
+    </th>
+<th class='px-6 py-3 rounded-r-lg'>
+        操作
+    </th>
+    </tr>
+    </thead>
+<tbody class='divide-y divide-gray-200' id='result-table-body运力'>
+        <tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        TK25001
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        17.5米平板
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        30
+    </td>
+<td class='px-6 py-4 whitespace-nowrap font-medium'>
+        800
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        22
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 92%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        92%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli'>
+        申请运力
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli'>
+        取消运力
+    </button>
+    </div>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        TK25008
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        13米高栏
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        25
+    </td>
+<td class='px-6 py-4 whitespace-nowrap font-medium'>
+        750
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        25
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 85%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        85%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli'>
+        申请运力
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli'>
+        取消运力
+    </button>
+    </div>
+    </td>
+    </tr>
+    </tbody>
+<tbody class='divide-y divide-gray-200 hidden' id='result-table-body拼车'>
+        <tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        PC2023001
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        上海
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        北京
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        2023-11-15
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        13米高栏
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        25
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        3
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 90%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        90%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-pinche'>
+        申请拼车
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-pinche'>
+        取消拼车
+    </button>
+    </div>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        PC2023005
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        上海
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        广州
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        2023-11-16
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        17.5米平板
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        30
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        4
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 85%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        85%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-pinche'>
+        申请拼车
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-pinche'>
+        取消拼车
+    </button>
+    </div>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        PC2023012
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        上海
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        深圳
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        2023-11-17
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        12.5米厢式
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        20
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        5
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-warning h-2 rounded-full' style='width: 75%'>
+        </div>
+    </div>
+<span class='text-warning text-sm font-medium'>
+        75%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-pinche'>
+        申请拼车
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-pinche'>
+        取消拼车
+    </button>
+    </div>
+    </td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+<!-- [/MODULE] 2f9_匹配结果表格 -- 显示运力匹配结果，包含运力ID、车型、载重、运费、时效和匹配度 -->
+<!-- [MODULE] 2a3_微型客户运力匹配模块 -->
+<div class='mb-12 mt-12' data-ytextravalue='extra-foa6a8z0z' data-ytindex='5' data-ytoriginindex='4' id='micro-yunli-module'>
+        <div class='flex justify-between items-center mb-4' data-ytindex='1' data-ytoriginindex='0'>
+        <h2 class='text-lg font-bold'>
+        运力匹配
+    </h2>
+<div class='relative flex items-center space-x-4' data-ytextravalue='extra-743mg5i51'>
+        <button class='text-secondary hover:text-primary transition-colors text-sm flex items-center yt-editor' data-table='micro-yunli' data-ytindex='0' data-ytoriginindex='0' data-ytparentvalue='extra-743mg5i51' style='opacity: 1; color: rgb(107, 114, 128); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 20px; text-align: center; text-indent: 0px;'>
+        <i class='fas fa-sort mr-1'>
+        </i>
+排序
+    </button>
+<div class='absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-10' data-ytindex='1' data-ytoriginindex='1'>
+        <div class='py-1'>
+        <a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='comprehensive' href='javascript:void(0);'>
+        综合排序
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='time' href='javascript:void(0);'>
+        时效优先
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='load' href='javascript:void(0);'>
+        载重优先
+    </a>
+<a class='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100' data-sort='departure' href='javascript:void(0);'>
+        出发时间
+    </a>
+    </div>
+    </div>
+    </div>
+    </div>
+<div class='overflow-x-auto' data-ytextravalue='extra-th54op8lt' data-ytindex='2' data-ytoriginindex='1' data-ytparentvalue='extra-foa6a8z0z'>
+        <table class='min-w-full bg-white border border-gray-200 rounded-lg' data-ytindex='1' data-ytoriginindex='1'>
+        <thead >
+        <tr class='bg-light text-left text-xs font-medium text-secondary uppercase tracking-wider'>
+        <th class='px-6 py-3 rounded-l-lg'>
+        运力ID
+    </th>
+<th class='px-6 py-3'>
+        车型
+    </th>
+<th class='px-6 py-3'>
+        载重(吨)
+    </th>
+<th class='px-6 py-3'>
+        运费(元)
+    </th>
+<th class='px-6 py-3'>
+        时效(天)
+    </th>
+<th class='px-6 py-3'>
+        匹配度
+    </th>
+<th class='px-6 py-3 rounded-r-lg'>
+        操作
+    </th>
+    </tr>
+    </thead>
+<tbody class='divide-y divide-gray-200'>
+        <tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        TK25001
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        17.5米平板
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        30
+    </td>
+<td class='px-6 py-4 whitespace-nowrap font-medium'>
+        800
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        22
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 92%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        92%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli'>
+        申请运力
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli'>
+        取消运力
+    </button>
+    </div>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        TK25008
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        13米高栏
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        25
+    </td>
+<td class='px-6 py-4 whitespace-nowrap font-medium'>
+        750
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        25
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-success h-2 rounded-full' style='width: 85%'>
+        </div>
+    </div>
+<span class='text-success text-sm font-medium'>
+        85%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli'>
+        申请运力
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli'>
+        取消运力
+    </button>
+    </div>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-6 py-4 whitespace-nowrap'>
+        TK25015
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        12.5米厢式
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        20
+    </td>
+<td class='px-6 py-4 whitespace-nowrap font-medium'>
+        820
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        20
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex items-center'>
+        <div class='w-24 bg-gray-200 rounded-full h-2 mr-2'>
+        <div class='bg-warning h-2 rounded-full' style='width: 78%'>
+        </div>
+    </div>
+<span class='text-warning text-sm font-medium'>
+        78%
+    </span>
+    </div>
+    </td>
+<td class='px-6 py-4 whitespace-nowrap'>
+        <div class='flex space-x-2'>
+        <button class='bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli'>
+        申请运力
+    </button>
+<button class='hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli'>
+        取消运力
+    </button>
+    </div>
+    </td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+<!-- [/MODULE] 2a3_微型客户运力匹配模块 -- 微型客户页面的运力匹配结果，包含运力ID、车型、载重、运费、时效和匹配度，有排序功能 -->
+<!-- [MODULE] 8h3_碳排放测算模块 -->
+<div class='mt-12 hidden' data-ytextravalue='extra-foa6a8z0z' data-ytindex='5' data-ytoriginindex='4' id='carbon-calculation-module'>
+        <div class='bg-white rounded-xl p-6 card-shadow' data-ytextravalue='extra-l479dta7t' style='opacity: 1;'>
+        <h3 class='text-lg font-bold mb-4' data-ytindex='0' data-ytoriginindex='0'>
+        碳排放测算
+    </h3>
+<div class='mb-4 text-sm text-gray-600' data-ytindex='2' data-ytoriginindex='2'>
+        系统根据货物重量、运输方式、运输距离、燃油类型等数据，采用欧盟CBAM认可的碳测算公式进行计算
+    </div>
+<div class='grid grid-cols-1 md:grid-cols-2 gap-6 mb-6' data-ytindex='3' data-ytoriginindex='3'>
+        <div class='bg-light p-4 rounded-lg'>
+        <div class='text-sm font-medium text-secondary mb-2'>
+        当前订单碳排放量
+    </div>
+<div class='flex items-end'>
+        <span class='text-3xl font-bold text-primary'>
+        3.86
+    </span>
+<span class='text-secondary ml-1 mb-1'>
+        吨CO₂
+    </span>
+    </div>
+<button class='mt-3 text-primary text-sm flex items-center'>
+        <i class='fas fa-download mr-1'>
+        </i>
+下载PDF报告
+    </button>
+    </div>
+<div >
+        <div class='text-sm font-medium text-secondary mb-2'>
+        订单号查询
+    </div>
+<div class='flex'>
+        <input class='flex-1 px-4 py-2 bg-light border border-gray-200 rounded-l-lg input-focus' placeholder='输入订单号' type='text'/>
+<button class='bg-primary text-white px-4 py-2 rounded-r-lg btn-hover'>
+        查询
+    </button>
+    </div>
+    </div>
+    </div>
+<h4 class='text-sm font-medium text-secondary mb-3' data-ytindex='4' data-ytoriginindex='4'>
+        历史报告
+    </h4>
+<div class='overflow-x-auto' data-ytindex='5' data-ytoriginindex='5'>
+        <table class='min-w-full bg-light border border-gray-200 rounded-lg'>
+        <thead >
+        <tr class='text-left text-xs font-medium text-secondary uppercase tracking-wider'>
+        <th class='px-4 py-2 rounded-l-lg'>
+        订单号
+    </th>
+<th class='px-4 py-2'>
+        日期
+    </th>
+<th class='px-4 py-2'>
+        碳排放量
+    </th>
+<th class='px-4 py-2 rounded-r-lg'>
+        操作
+    </th>
+    </tr>
+    </thead>
+<tbody class='divide-y divide-gray-200 bg-white'>
+        <tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231101
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-11-01
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        3.78吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231025
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-10-25
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        5.12吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231018
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-10-18
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        4.23吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+    </div>
+<!-- [/MODULE] 2a3_微型客户运力匹配模块 -->
+<!-- [MODULE] 8h3_碳排放测算模块 -->
+<div class='mt-12 hidden' data-ytextravalue='extra-foa6a8z0z' data-ytindex='5' data-ytoriginindex='4' id='carbon-calculation-module'>
+        <div class='bg-white rounded-xl p-6 card-shadow' data-ytextravalue='extra-l479dta7t' style='opacity: 1;'>
+        <h3 class='text-lg font-bold mb-4' data-ytindex='0' data-ytoriginindex='0'>
+        碳排放测算
+    </h3>
+<div class='mb-4 text-sm text-gray-600' data-ytindex='2' data-ytoriginindex='2'>
+        系统根据货物重量、运输方式、运输距离、燃油类型等数据，采用欧盟CBAM认可的碳测算公式进行计算
+    </div>
+<div class='grid grid-cols-1 md:grid-cols-2 gap-6 mb-6' data-ytindex='3' data-ytoriginindex='3'>
+        <div class='bg-light p-4 rounded-lg'>
+        <div class='text-sm font-medium text-secondary mb-2'>
+        当前订单碳排放量
+    </div>
+<div class='flex items-end'>
+        <span class='text-3xl font-bold text-primary'>
+        3.86
+    </span>
+<span class='text-secondary ml-1 mb-1'>
+        吨CO₂
+    </span>
+    </div>
+<button class='mt-3 text-primary text-sm flex items-center'>
+        <i class='fas fa-download mr-1'>
+        </i>
+下载PDF报告
+    </button>
+    </div>
+<div >
+        <div class='text-sm font-medium text-secondary mb-2'>
+        订单号查询
+    </div>
+<div class='flex'>
+        <input class='flex-1 px-4 py-2 bg-light border border-gray-200 rounded-l-lg input-focus' placeholder='输入订单号' type='text'/>
+<button class='bg-primary text-white px-4 py-2 rounded-r-lg btn-hover'>
+        查询
+    </button>
+    </div>
+    </div>
+    </div>
+<h4 class='text-sm font-medium text-secondary mb-3' data-ytindex='4' data-ytoriginindex='4'>
+        历史报告
+    </h4>
+<div class='overflow-x-auto' data-ytindex='5' data-ytoriginindex='5'>
+        <table class='min-w-full bg-light border border-gray-200 rounded-lg'>
+        <thead >
+        <tr class='text-left text-xs font-medium text-secondary uppercase tracking-wider'>
+        <th class='px-4 py-2 rounded-l-lg'>
+        订单号
+    </th>
+<th class='px-4 py-2'>
+        日期
+    </th>
+<th class='px-4 py-2'>
+        碳排放量
+    </th>
+<th class='px-4 py-2 rounded-r-lg'>
+        操作
+    </th>
+    </tr>
+    </thead>
+<tbody class='divide-y divide-gray-200 bg-white'>
+        <tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231101
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-11-01
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        3.78吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231025
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-10-25
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        5.12吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+<tr class='hover:bg-gray-50 transition-colors'>
+        <td class='px-4 py-3 whitespace-nowrap'>
+        ORD20231018
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        2023-10-18
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        4.23吨CO₂
+    </td>
+<td class='px-4 py-3 whitespace-nowrap'>
+        <button class='text-primary text-sm'>
+        下载
+    </button>
+    </td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+    </div>
+<!-- [/MODULE] 8h3_碳排放测算模块 -- 为大型客户提供碳排放测算功能和历史报告查询 -->
+<!-- [MODULE] 4g5_操作按钮区域 -->
+<div class='flex space-x-4' data-ytextravalue='extra-9vp9b7d09' data-ytindex='8' data-ytoriginindex='8'>
+        <button class='bg-white text-secondary border border-gray-200 px-6 py-2.5 rounded-lg font-medium btn-hover flex items-center yt-editor' data-selectorname='#reject-transport' data-ytindex='0' data-ytoriginindex='1' data-ytparentvalue='extra-9vp9b7d09' id='reject-transport' style='opacity: 0.4; color: rgb(107, 114, 128); font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; font-style: normal; line-height: 24px; text-align: center; text-indent: 0px; margin-top: 0px; margin-bottom: 0px;'>
+        </button>
+    </div>
+<!-- [/MODULE] 4g5_操作按钮区域 -- 包含确认运力和驳回按钮 -->
+    </div>
+<!-- [/MODULE] d23_干线智能匹配页面 -- 干线运输智能匹配的主页面，包含客户层级选择、匹配表单、权重配置、匹配结果和操作按钮 -->
+    </main>
+<!-- [/MODULE] abc_主内容区域 -- 包含干线智能匹配页面的所有内容 -->
+<!-- [MODULE] 6h7_模态框 -->
+<div class='fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden' id='modal'>
+        <div class='bg-white rounded-xl p-6 max-w-md w-full mx-4 transform transition-all scale-95 opacity-0' id='modal-content'>
+        <div class='flex justify-between items-start mb-4'>
+        <h3 class='text-lg font-bold' id='modal-title'>
+        提示
+    </h3>
+<button class='text-gray-400 hover:text-gray-600' id='close-modal'>
+        <i class='fas fa-times'>
+        </i>
+    </button>
+    </div>
+<div class='mb-6' id='modal-body'>
+        <p id='modal-message'>
+        是否确认取消运力申请？24小时内可取消，系统将自动重新匹配
+    </p>
+<p class='text-sm text-gray-500 mt-2 hidden' id='modal-note'>
+        </p>
+    </div>
+<div class='flex justify-end space-x-3' id='modal-footer'>
+        <button class='bg-white text-secondary border border-gray-200 px-4 py-2 rounded-lg btn-hover' id='modal-cancel'>
+        取消
+    </button>
+<button class='bg-primary text-white px-4 py-2 rounded-lg btn-hover' id='modal-confirm'>
+        确认
+    </button>
+    </div>
+    </div>
+    </div>
+<!-- [/MODULE] 6h7_模态框 -- 用于显示提示信息和确认操作 -->
+<!-- [JSMOD] eft_客户层级切换逻辑 -->
+<script id='customer-level-script'>document.addEventListener('DOMContentLoaded', function () {
+  var customerLevel = document.getElementById('customer-level');
+  var ruleMicro = document.getElementById('rule-micro');
+  var ruleMedium = document.getElementById('rule-medium');
+  var ruleLarge = document.getElementById('rule-large');
+  var rejectButton = document.getElementById('reject-transport');
+  var resultTheadYunli = document.getElementById('result-thead运力');
+  var resultTheadPinche = document.getElementById('result-thead拼车');
+  var resultBodyYunli = document.getElementById('result-table-body运力');
+  var resultBodyPinche = document.getElementById('result-table-body拼车');
+  var tableTitle = document.getElementById('table-title');
+  var microYunliModule = document.getElementById('micro-yunli-module');
+  var carbonCalculationModule = document.getElementById('carbon-calculation-module');
+
+  // 初始设置
+  updateRuleDisplay(customerLevel.value);
+
+  // 客户层级变化事件
+  customerLevel.addEventListener('change', function () {
+    updateRuleDisplay(customerLevel.value);
+  });
+
+  // 更新规则显示
+  function updateRuleDisplay(level) {
+    // 隐藏所有规则
+    ruleMicro.classList.add('hidden');
+    ruleMedium.classList.add('hidden');
+    ruleLarge.classList.add('hidden');
+
+    // 显示对应规则
+    if (level === 'micro') {
+      ruleMicro.classList.remove('hidden');
+      resultTheadYunli.classList.add('hidden');
+      resultTheadPinche.classList.remove('hidden');
+      resultBodyYunli.classList.add('hidden');
+      resultBodyPinche.classList.remove('hidden');
+      tableTitle.textContent = '拼车推荐';
+      microYunliModule.classList.remove('hidden');
+    } else if (level === 'medium') {
+      ruleMedium.classList.remove('hidden');
+      resultTheadPinche.classList.add('hidden');
+      resultTheadYunli.classList.remove('hidden');
+      resultBodyPinche.classList.add('hidden');
+      resultBodyYunli.classList.remove('hidden');
+      tableTitle.textContent = '匹配结果';
+      microYunliModule.classList.add('hidden');
+    } else if (level === 'large') {
+      ruleLarge.classList.remove('hidden');
+      resultTheadPinche.classList.add('hidden');
+      resultTheadYunli.classList.remove('hidden');
+      resultBodyPinche.classList.add('hidden');
+      resultBodyYunli.classList.remove('hidden');
+      tableTitle.textContent = '匹配结果';
+      microYunliModule.classList.add('hidden');
+    }
+
+    // 大型客户显示碳排放模块
+    if (level === 'large') {
+      carbonCalculationModule.classList.remove('hidden');
+    } else {
+      carbonCalculationModule.classList.add('hidden');
+    }
+    validateForm();
+  }
+});</script>
+<!-- [/JSMOD] eft_客户层级切换逻辑 -- 根据客户层级切换显示不同的匹配规则和操作按钮 -->
+<!-- [JSMOD] g3h_L级客户权重逻辑 -->
+<script id='slider-script'>document.addEventListener('DOMContentLoaded', function () {
+  var wCL = document.getElementById('wCL');
+  var wTL = document.getElementById('wTL');
+  var wCaL = document.getElementById('wCaL');
+  var wCLValue = document.getElementById('wCL-value');
+  var wTLValue = document.getElementById('wTL-value');
+  var wCaLValue = document.getElementById('wCaL-value');
+  var saveRuleBtn = document.getElementById('save-rule');
+
+  // 更新滑块值显示
+  function updateSliderValues() {
+    wCLValue.textContent = "".concat(wCL.value, "%");
+    wTLValue.textContent = "".concat(wTL.value, "%");
+    wCaLValue.textContent = "".concat(wCaL.value, "%");
+    validateForm();
+  }
+
+  // 滑块事件监听
+  wCL.addEventListener('input', updateSliderValues);
+  wTL.addEventListener('input', updateSliderValues);
+  wCaL.addEventListener('input', updateSliderValues);
+
+  // 保存规则按钮点击事件
+  saveRuleBtn.addEventListener('click', function () {
+    var total = parseInt(wCL.value) + parseInt(wTL.value) + parseInt(wCaL.value);
+    if (total !== 100) {
+      showModal('错误', '权重总和必须为100%', function () {});
+      return;
+    }
+    showModal('成功', '规则已保存', function () {});
+  });
+});</script>
+<!-- [/JSMOD] g3h_L级客户权重逻辑 -- 处理L级客户的权重滑块交互和规则保存 -->
+<!-- [JSMOD] k9j_表单验证逻辑 -->
+<script id='form-validation-script'>document.addEventListener('DOMContentLoaded', function () {
+  var nameInput = document.getElementById('name');
+  var weightInput = document.getElementById('weight');
+  var fromSelect = document.getElementById('from');
+  var toSelect = document.getElementById('to');
+  var submitButton = document.getElementById('submit-match');
+  var customerLevel = document.getElementById('customer-level');
+
+  // 输入事件监听
+  nameInput.addEventListener('input', validateForm);
+  weightInput.addEventListener('input', validateForm);
+  fromSelect.addEventListener('change', validateForm);
+  toSelect.addEventListener('change', validateForm);
+
+  // 表单验证
+  function validateForm() {
+    var name = nameInput.value.trim();
+    var weight = weightInput.value.trim();
+    var from = fromSelect.value;
+    var to = toSelect.value;
+    var level = customerLevel.value;
+    var isValid = true;
+
+    // 基本字段验证
+    if (!name || !weight || !from || !to) {
+      isValid = false;
+    }
+
+    // L级客户权重总和验证
+    if (level === 'large') {
+      var wCL = parseInt(document.getElementById('wCL').value);
+      var wTL = parseInt(document.getElementById('wTL').value);
+      var wCaL = parseInt(document.getElementById('wCaL').value);
+      if (wCL + wTL + wCaL !== 100) {
+        isValid = false;
+      }
+    }
+
+    // 更新提交按钮状态
+    if (isValid) {
+      submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+      submitButton.disabled = false;
+    } else {
+      submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+      submitButton.disabled = true;
+    }
+    return isValid;
+  }
+
+  // 提交按钮点击事件
+  submitButton.addEventListener('click', function () {
+    if (validateForm()) {
+      // 这里可以添加表单提交逻辑
+      document.querySelector('#modal-title').textContent = '匹配成功';
+      document.querySelector('#modal-body').textContent = '已为您找到最合适的运力方案';
+      showModal();
+
+      // 模拟加载效果
+      submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>匹配中...</span>';
+      submitButton.disabled = true;
+      setTimeout(function () {
+        submitButton.innerHTML = '<i class="fas fa-magic mr-2"></i><span>提交匹配</span>';
+        validateForm();
+
+        // 滚动到结果区域
+        document.querySelector('#result-table-body运力').scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 1500);
+    }
+  });
+});</script>
+<!-- [/JSMOD] k9j_表单验证逻辑 -- 验证表单必填项和权重总和，控制提交按钮状态 -->
+<!-- [JSMOD] m2n_模态框逻辑 -->
+<script id='modal-script'>document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('modal');
+  var modalContent = document.getElementById('modal-content');
+  var closeModal = document.getElementById('close-modal');
+  var modalCancel = document.getElementById('modal-cancel');
+  var modalConfirm = document.getElementById('modal-confirm');
+  var modalTitle = document.getElementById('modal-title');
+  var modalBody = document.getElementById('modal-body');
+  var modalMessage = document.getElementById('modal-message');
+  var modalNote = document.getElementById('modal-note');
+  // 显示模态框
+  window.showModal = function (title, message, note, callback) {
+    modalTitle.textContent = title || '提示';
+    modalMessage.textContent = message || '';
+    if (note) {
+      modalNote.textContent = note;
+      modalNote.classList.remove('hidden');
+    } else {
+      modalNote.classList.add('hidden');
+    }
+    modal.classList.remove('hidden');
+    setTimeout(function () {
+      modalContent.classList.remove('scale-95', 'opacity-0');
+      modalContent.classList.add('scale-100', 'opacity-100');
+    }, 10);
+    // 设置回调
+    modalConfirm.onclick = function () {
+      hideModal();
+      if (callback && typeof callback === 'function') {
+        callback();
+      }
+    };
+  };
+  // 隐藏模态框
+  function hideModal() {
+    modalContent.classList.remove('scale-100', 'opacity-100');
+    modalContent.classList.add('scale-95', 'opacity-0');
+    setTimeout(function () {
+      modal.classList.add('hidden');
+    }, 200);
+  }
+  // 关闭模态框事件
+  closeModal.addEventListener('click', hideModal);
+  modalCancel.addEventListener('click', hideModal);
+  // 点击模态框外部关闭模态框
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+      hideModal();
+    }
+  });
+  // 键盘ESC关闭
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      hideModal();
+    }
+  });
+});</script>
+<!-- [/JSMOD] m2n_模态框逻辑 -- 控制模态框的显示、隐藏和交互 -->
+<!-- [JSMOD] 9j4_排序下拉菜单逻辑 -->
+<script id='sort-dropdown-script'>document.addEventListener('DOMContentLoaded', function () {
+  var sortBtn = document.getElementById('sort-btn');
+  var sortDropdown = document.getElementById('sort-dropdown');
+
+  // 排序下拉菜单切换
+  sortBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    sortDropdown.classList.toggle('hidden');
+  });
+
+  // 点击页面其他地方关闭下拉菜单
+  document.addEventListener('click', function () {
+    sortDropdown.classList.add('hidden');
+    // 关闭其他可能的下拉菜单
+    document.querySelectorAll('.dropdown-menu').forEach(function (menu) {
+      menu.classList.add('hidden');
+    });
+  });
+
+  // 排序选项点击事件
+  var sortOptions = sortDropdown.querySelectorAll('a');
+  sortOptions.forEach(function (option) {
+    option.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sortType = this.getAttribute('data-sort');
+      // 这里可以添加实际排序逻辑
+      console.log('排序类型:', sortType);
+      sortDropdown.classList.add('hidden');
+    });
+  });
+});</script>
+<!-- [/JSMOD] 9j4_排序下拉菜单逻辑 -- 处理排序下拉菜单的显示隐藏和排序选项点击事件 -->
+<!-- [JSMOD] 4h8_刷新运力数据 -->
+<script id='refresh-data-script'>function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+function _defineProperty(obj, key, value) {
+  key = _toPropertyKey(key);
+  if (key in obj) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    obj[key] = value;
+  }
+  return obj;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : String(i);
+}
+function _toPrimitive(t, r) {
+  if ("object" != _typeof(t) || !t) return t;
+  var e = t[Symbol.toPrimitive];
+  if (void 0 !== e) {
+    var i = e.call(t, r || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r ? String : Number)(t);
+}
+document.addEventListener('DOMContentLoaded', function () {
+  // 获取刷新按钮
+  var refreshBtn = document.querySelector('.fa-sync-alt')?.parentElement;
+
+  // 运力数据
+  const运力Data = [[{
+    id: 'TK25001',
+    type: '17.5米平板',
+    load: 30,
+    fee: 800,
+    day: 22,
+    match: 92
+  }, {
+    id: 'TK25008',
+    type: '13米高栏',
+    load: 25,
+    fee: 750,
+    day: 25,
+    match: 85
+  }, {
+    id: 'TK25015',
+    type: '12.5米厢式',
+    load: 20,
+    fee: 820,
+    day: 20,
+    match: 78
+  }], [{
+    id: 'TK25022',
+    type: '17.5米高低板',
+    load: 32,
+    fee: 790,
+    day: 23,
+    match: 90
+  }, {
+    id: 'TK25029',
+    type: '13米平板',
+    load: 28,
+    fee: 760,
+    day: 24,
+    match: 87
+  }, {
+    id: 'TK25036',
+    type: '12米冷藏',
+    load: 18,
+    fee: 850,
+    day: 19,
+    match: 80
+  }], [_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+    id: 'TK25043',
+    type: '17米厢式',
+    load: 29
+  }, "load", 29), "fee", 810), "day", 21), "match", 89), {
+    id: 'TK25050',
+    type: '14米高栏',
+    load: 26,
+    fee: 770,
+    day: 26,
+    match: 83
+  }, {
+    id: 'TK25057',
+    type: '13.5米平板',
+    load: 27,
+    fee: 780,
+    day: 22,
+    match: 86
+  }]];
+
+  // 当前数据索引
+  var currentDataIndex = 0;
+
+  // 刷新按钮点击事件
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function () {
+      var _this = this;
+      currentDataIndex = (currentDataIndex + 1) % 运力Data.length;
+      update运力Table(运力Data[currentDataIndex]);
+
+      // 添加刷新动画效果
+      this.classList.add('animate-spin');
+      setTimeout(function () {
+        _this.classList.remove('animate-spin');
+      }, 500);
+    });
+  }
+
+  // 更新运力表格数据
+  function update运力Table(data) {
+    var tableBody = document.getElementById('result-table-body运力');
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+    data.forEach(function (item) {
+      var row = document.createElement('tr');
+      row.className = 'hover:bg-gray-50 transition-colors';
+
+      // 匹配度颜色
+      var matchColor = 'bg-success';
+      if (item.match < 80) matchColor = 'bg-warning';
+      if (item.match < 60) matchColor = 'bg-danger';
+      row.innerHTML = "<td class=\"px-6 py-4 whitespace-nowrap\">".concat(item.id, "</td>\n        <td class=\"px-6 py-4 whitespace-nowrap\">").concat(item.type, "</td>\n        <td class=\"px-6 py-4 whitespace-nowrap\">").concat(item.load, "</td>\n        <td class=\"px-6 py-4 whitespace-nowrap font-medium\">").concat(item.fee, "</td>\n        <td class=\"px-6 py-4 whitespace-nowrap\">").concat(item.day, "</td>\n        <td class=\"px-6 py-4 whitespace-nowrap\">\n          <div class=\"flex items-center\">\n            <div class=\"w-24 bg-gray-200 rounded-full h-2 mr-2\">\n              <div class=\"").concat(matchColor, "h-2 rounded-full\" style=\"width:").concat(item.match, "%\"></div>\n            </div>\n            <span class=\"").concat(matchColor.replace('bg-', 'text-'), "text-sm font-medium\">").concat(item.match, "%</span>\n          </div>\n        </td>\n        <td class=\"px-6 py-4 whitespace-nowrap\">\n          <div class=\"flex space-x-2\">\n            <button class=\"bg-primary text-white px-3 py-1 rounded text-sm btn-hover apply-yunli\">申请运力</button>\n            <button class=\"hidden bg-secondary text-white px-3 py-1 rounded text-sm btn-hover cancel-yunli\">取消运力</button>\n          </div>\n        </td>");
+      tableBody.appendChild(row);
+    });
+  }
+});</script>
+<!-- [/JSMOD] 4h8_刷新运力数据 -->
+<!-- [JSMOD] 7a3_申请拼车和申请运力按钮交互 -->
+<script id='application-modal-script'>document.addEventListener('DOMContentLoaded', function () {
+  // 获取模态框元素
+  var modal = document.getElementById('modal');
+  var modalContent = document.getElementById('modal-content');
+  var modalTitle = document.getElementById('modal-title');
+  var modalMessage = document.getElementById('modal-message');
+  var modalNote = document.getElementById('modal-note');
+  var closeModal = document.getElementById('close-modal');
+  var modalConfirm = document.getElementById('modal-confirm');
+  // 申请拼车按钮点击事件 - 使用事件委托处理动态生成的按钮
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('apply-pinche')) {
+      var button = e.target;
+      // 检查按钮是否已申请
+      if (button.textContent.trim() === '已申请') return;
+      // 显示拼车申请成功弹窗
+      showModal('申请成功', '已发起申请，可在【我的订单】查看进度');
+      // 按钮状态变更逻辑
+      button.textContent = '已申请';
+      button.disabled = true;
+      button.classList.remove('bg-primary', 'btn-hover');
+      button.classList.add('bg-gray-400', 'cursor-not-allowed');
+      // 显示取消按钮
+      var cancelButton = button.nextElementSibling;
+      if (cancelButton && cancelButton.classList.contains('cancel-pinche')) {
+        cancelButton.classList.remove('hidden');
+      }
+    }
+  });
+  // 申请运力按钮点击事件 - 使用事件委托处理动态生成的按钮
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('apply-yunli')) {
+      var button = e.target;
+      // 检查按钮是否已申请
+      if (button.textContent.trim() === '已申请') return;
+      // 显示运力申请成功弹窗
+      showModal('申请成功', '已发起申请，可在【我的订单】查看进度');
+      // 按钮状态变更逻辑
+      button.textContent = '已申请';
+      button.disabled = true;
+      button.classList.remove('bg-primary', 'btn-hover');
+      button.classList.add('bg-gray-400', 'cursor-not-allowed');
+      // 显示取消按钮
+      var cancelButton = button.nextElementSibling;
+      if (cancelButton && cancelButton.classList.contains('cancel-yunli')) {
+        cancelButton.classList.remove('hidden');
+      }
+    }
+  });
+});</script>
+<!-- [/JSMOD] 7a3_申请拼车和申请运力按钮交互 -- 处理申请拼车和申请运力按钮的点击事件，显示申请成功弹窗并更新按钮状态为"已申请"，同时显示对应的取消按钮 -->
+<!-- [JSMOD] 8b4_取消申请按钮交互 -->
+<script id='cancel-application-script'>document.addEventListener('DOMContentLoaded', function () {
+  // 取消拼车申请按钮点击事件
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('cancel-pinche')) {
+      var cancelButton = e.target;
+      var applyButton = cancelButton.previousElementSibling;
+
+      // 显示确认取消弹窗
+      showModal('确认取消', '是否确认取消申请？24小时内可取消，取消后系统自动重新匹配');
+
+      // 确认按钮点击事件
+      document.getElementById('modal-confirm').onclick = function () {
+        // 恢复申请按钮状态
+        applyButton.textContent = '申请拼车';
+        applyButton.disabled = false;
+        applyButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+        applyButton.classList.add('bg-primary', 'btn-hover');
+        // 隐藏取消按钮
+        cancelButton.classList.add('hidden');
+        hideModal();
+      };
+    }
+  });
+
+  // 取消运力申请按钮点击事件
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('cancel-yunli')) {
+      var cancelButton = e.target;
+      var applyButton = cancelButton.previousElementSibling;
+
+      // 显示确认取消弹窗
+      showModal('确认取消', '是否确认取消运力申请？24小时内可取消，系统将自动重新匹配');
+
+      // 确认按钮点击事件
+      document.getElementById('modal-confirm').onclick = function () {
+        // 恢复申请按钮状态
+        applyButton.textContent = '申请运力';
+        applyButton.disabled = false;
+        applyButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+        applyButton.classList.add('bg-primary', 'btn-hover');
+        // 隐藏取消按钮
+        cancelButton.classList.add('hidden');
+        hideModal();
+      };
+    }
+  });
+
+  // 隐藏模态框函数
+  function hideModal() {
+    document.getElementById('modal').classList.add('hidden');
+  }
+});</script>
+<!-- [/JSMOD] 8b4_取消申请按钮交互 -- 处理取消拼车和取消运力按钮的点击事件，显示确认取消弹窗，确认后恢复原按钮状态并隐藏取消按钮 -->
+    </body>
+    </html>
